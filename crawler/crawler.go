@@ -18,9 +18,9 @@ type registeredCompany struct {
 }
 
 type Crawler struct {
-	// NOTE: company name: crawler function
-	jobBuilder      *builder.JobBuilder
+	// NOTE: company name: registered company (url & crawlFunction from companies module)
 	companyRegistry map[string]registeredCompany
+	jobBuilder      *builder.JobBuilder
 }
 
 func NewCrawler() (*Crawler, error) {
@@ -39,6 +39,13 @@ func NewCrawler() (*Crawler, error) {
 			// Add new companies and their functions
 		},
 	}, nil
+}
+
+func (c *Crawler) processJobToJobPosting(job model.CrawledJob, company model.Company) (model.JobPosting, error) {
+	job = preprocessing.NormalizeJob(job)
+	jobPosting, err := c.jobBuilder.Build(company, job)
+
+	return jobPosting, err
 }
 
 func (c *Crawler) CrawlAll() []model.CompanyCrawlResult {
@@ -62,9 +69,7 @@ func (c *Crawler) CrawlAll() []model.CompanyCrawlResult {
 		company := model.Company{Name: companyName, CareersURL: regCompany.careersURL}
 
 		for _, job := range crawledJobs {
-
-			job = preprocessing.NormalizeJob(job)
-			jobPosting, err := c.jobBuilder.Build(company, job)
+			jobPosting, err := c.processJobToJobPosting(job, company)
 			if err != nil {
 				// TODO: HANDLE ERROR
 			}
@@ -111,10 +116,7 @@ func (c *Crawler) CrawlCompany(companyName string) (*model.CompanyCrawlResult, e
 	var jobPostings []model.JobPosting
 
 	for _, job := range jobs {
-
-		job = preprocessing.NormalizeJob(job)
-
-		jobPosting, err := c.jobBuilder.Build(company, job)
+		jobPosting, err := c.processJobToJobPosting(job, company)
 		if err != nil {
 			// TODO: HANDLE ERROR
 		}
