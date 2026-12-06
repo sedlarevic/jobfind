@@ -46,8 +46,6 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 
 	defer tx.Rollback(ctx)
 
-	// NOTE: Upsert company. If exists, return ID, if not create a row and return ID.
-
 	var companyID int64
 
 	err = tx.QueryRow(ctx, `INSERT INTO companies (
@@ -62,14 +60,13 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 		return nil, fmt.Errorf("company upsert failed for company: %s: %w", company.Name, err)
 	}
 
-	var urls []string
+	// NOTE: Initialized empty slice instead of nil slice for predictable query behavior.
+	urls := make([]string, 0, len(jobs))
 
 	for _, job := range jobs {
-		// NOTE: URLs that are crawled
 		urls = append(urls, job.URL)
 
 		var inserted bool
-		// NOTE: Upserting a job posting
 		err = tx.QueryRow(ctx, `INSERT INTO job_postings (
 			title,
 			url,
@@ -93,7 +90,7 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 		description = EXCLUDED.description,
 		last_seen = NOW(),
 		is_active = TRUE,
-		source_id = EXCLUDED.source,
+		source = EXCLUDED.source,
 		location = EXCLUDED.location,
 		category = EXCLUDED.category,
 		subcategory = EXCLUDED.subcategory,
@@ -110,14 +107,13 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 		RETURNING xmax = 0;`,
 			job.Title, job.URL, job.Description, job.FirstSeen,
 			job.LastSeen, job.IsActive, job.Source,
-			job.Location, job.SubCategory,
+			job.Location, job.Category, job.SubCategory,
 			job.WorkingModel, job.Experience, job.Country, companyID).Scan(&inserted)
 
 		if err != nil {
 			return nil, fmt.Errorf("upsert job %q for company %s: %w", job.Title, company, err)
 		}
 
-		// NOTE: Saving upserting result
 		if inserted {
 			res.New++
 		} else {
@@ -127,7 +123,6 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 
 	}
 
-	// NOTE: Expired job postings deactivation
 	if deactivateMissing {
 		tag, err := tx.Exec(ctx, `UPDATE job_postings SET is_active = false
 		WHERE company_id = $1 AND is_active = true AND NOT (url = ANY($2));`, companyID, urls)
@@ -135,7 +130,6 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 		if err != nil {
 			return nil, fmt.Errorf("deactivate missing jobs for company %s: %w", company, err)
 		}
-		// NOTE: Saving expired job posting deactivation results
 		res.Deactivated = int32(tag.RowsAffected())
 
 		slog.Debug(

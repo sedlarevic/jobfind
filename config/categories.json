@@ -8,7 +8,9 @@
         "software developer",
         "backend",
         "frontend",
-        "full[- ]?stack"
+        "full[- ]?stack",
+        "devops",
+        "unknown"
       ],
       "subcategories": [
         {
@@ -390,6 +392,16 @@
             "user researcher",
             "ux research"
           ]
+        }
+      ]
+    },
+    {
+      "slug": "unknown",
+      "keywords": [],
+      "subcategories": [
+        {
+          "slug": "unknown",
+          "keywords": []
         }
       ]
     }

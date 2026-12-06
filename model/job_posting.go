@@ -19,7 +19,7 @@ type JobPosting struct {
 	SubCategory  string    `json:"subcategory"`
 	WorkingModel string    `json:"working_model"`
 	Experience   string    `json:"experience"`
-	Location     string    `json:"location,omitempty"`
+	Location     *string   `json:"location,omitempty"`
 	Embedding    []float32 `json:"embedding,omitempty"`
 	CreatedAt    time.Time `json:"created_at"`
 }

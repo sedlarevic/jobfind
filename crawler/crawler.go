@@ -1,6 +1,7 @@
 package crawler
 
 import (
+	"errors"
 	"fmt"
 	"jobfind/builder"
 	"jobfind/crawler/companies"
@@ -10,18 +11,17 @@ import (
 	"time"
 )
 
-type siteCrawlerFunc func(url string) ([]model.CrawledJob, error)
+type Crawler struct {
+	companyRegistry map[string]registeredCompany
+	jobBuilder      *builder.JobBuilder
+}
 
 type registeredCompany struct {
 	careersURL string
 	crawlFunc  siteCrawlerFunc
 }
 
-type Crawler struct {
-	// NOTE: company name: registered company (url & crawlFunction from companies module)
-	companyRegistry map[string]registeredCompany
-	jobBuilder      *builder.JobBuilder
-}
+type siteCrawlerFunc func(url string) ([]model.CrawledJob, error)
 
 func NewCrawler() (*Crawler, error) {
 	jb, err := builder.NewJobBuilder()
@@ -40,14 +40,6 @@ func NewCrawler() (*Crawler, error) {
 		},
 	}, nil
 }
-
-func (c *Crawler) processJobToJobPosting(job model.CrawledJob, company model.Company) (model.JobPosting, error) {
-	job = preprocessing.NormalizeJob(job)
-	jobPosting, err := c.jobBuilder.Build(company, job)
-
-	return jobPosting, err
-}
-
 func (c *Crawler) CrawlAll() []model.CompanyCrawlResult {
 	/* NOTE: CrawlAll makes a best-effort attempt to crawl all pages,
 	meaning it will continue running even if individual request fails.
@@ -56,7 +48,6 @@ func (c *Crawler) CrawlAll() []model.CompanyCrawlResult {
 	*/
 
 	var allResults []model.CompanyCrawlResult
-	var companyJobPostings []model.JobPosting
 
 	start := time.Now()
 
@@ -65,13 +56,34 @@ func (c *Crawler) CrawlAll() []model.CompanyCrawlResult {
 	for companyName, regCompany := range c.companyRegistry {
 		companyStart := time.Now()
 
+		var companyJobPostings []model.JobPosting
+		var processingErrs []error
+
 		crawledJobs, err := regCompany.crawlFunc(regCompany.careersURL)
+		if err != nil {
+			processingErrs = append(processingErrs,
+				fmt.Errorf("company crawl %q: %w", companyName, err))
+			slog.Error(
+				"company crawl errors",
+				"company", companyName,
+				"error", err)
+		}
+
 		company := model.Company{Name: companyName, CareersURL: regCompany.careersURL}
 
 		for _, job := range crawledJobs {
+
 			jobPosting, err := c.processJobToJobPosting(job, company)
 			if err != nil {
-				// TODO: HANDLE ERROR
+				processingErrs = append(processingErrs,
+					fmt.Errorf("process job $q: %w", job.URL, err),
+				)
+
+				slog.Error("job processing failed",
+					"url", job.URL,
+					"error", err)
+
+				continue
 			}
 
 			companyJobPostings = append(companyJobPostings, jobPosting)
@@ -80,15 +92,15 @@ func (c *Crawler) CrawlAll() []model.CompanyCrawlResult {
 		allResults = append(allResults, model.CompanyCrawlResult{
 			Company:     company,
 			JobPostings: companyJobPostings,
-			Err:         err,
+			Err:         errors.Join(processingErrs...),
 		})
 
-		if err != nil {
+		if len(processingErrs) > 0 {
 			slog.Warn("company crawl completed with errors",
 				"company", company.Name,
 				"jobs", len(companyJobPostings),
 				"duration", time.Since(companyStart),
-				"error", err)
+				"error", processingErrs)
 			continue
 		}
 
@@ -110,22 +122,46 @@ func (c *Crawler) CrawlCompany(companyName string) (*model.CompanyCrawlResult, e
 		return &model.CompanyCrawlResult{}, fmt.Errorf("crawler for company %s not found", companyName)
 	}
 
-	jobs, err := registeredCompany.crawlFunc(registeredCompany.careersURL)
-	company := model.Company{Name: companyName, CareersURL: registeredCompany.careersURL}
-
 	var jobPostings []model.JobPosting
+	var processingErrs []error
+
+	jobs, err := registeredCompany.crawlFunc(registeredCompany.careersURL)
+
+	if err != nil {
+		processingErrs = append(processingErrs,
+			fmt.Errorf("company crawl %q: %w", companyName, err))
+
+		slog.Error(
+			"company crawl errors",
+			"company", companyName,
+			"error", err)
+	}
+
+	company := model.Company{Name: companyName, CareersURL: registeredCompany.careersURL}
 
 	for _, job := range jobs {
 		jobPosting, err := c.processJobToJobPosting(job, company)
+
 		if err != nil {
-			// TODO: HANDLE ERROR
+			processingErrs = append(processingErrs,
+				fmt.Errorf("process job $q: %w", job.URL, err),
+			)
+
+			slog.Error("job processing failed",
+				"url", job.URL,
+				"error", err)
+
+			continue
 		}
 
 		jobPostings = append(jobPostings, jobPosting)
 	}
 
-	if err != nil {
-		return nil, err
+	if len(processingErrs) > 0 {
+		slog.Warn("company crawl completed with errors",
+			"company", company.Name,
+			"jobs", len(jobs),
+			"error", processingErrs)
 	}
 
 	return &model.CompanyCrawlResult{
@@ -133,4 +169,14 @@ func (c *Crawler) CrawlCompany(companyName string) (*model.CompanyCrawlResult, e
 		JobPostings: jobPostings,
 		Err:         err,
 	}, nil
+}
+
+func (c *Crawler) processJobToJobPosting(job model.CrawledJob, company model.Company) (model.JobPosting, error) {
+	job = preprocessing.NormalizeJob(job)
+	jobPosting, err := c.jobBuilder.Build(company, job)
+	if err != nil {
+		return model.JobPosting{}, err
+	}
+
+	return jobPosting, err
 }
