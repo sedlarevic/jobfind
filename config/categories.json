@@ -10,7 +10,6 @@
         "frontend",
         "full[- ]?stack",
         "devops",
-        "unknown"
       ],
       "subcategories": [
         {
@@ -41,7 +40,7 @@
           "keywords": [
             "devops",
             "site reliability",
-            "\bsre\b",
+            "\\bsre\\b",
             "platform engineer",
             "infrastructure engineer",
             "cloud engineer"
@@ -78,7 +77,7 @@
             "security engineer",
             "cyber ?security",
             "application security",
-            "\bappsec\b",
+            "\\bappsec\\b",
             "security analyst",
             "penetration tester",
             "pentester"
@@ -109,7 +108,7 @@
             "data analyst",
             "data analytics",
             "business intelligence analyst",
-            "\bbi analyst\b",
+            "\\bbi analyst\\b",
             "analytics specialist"
           ]
         },
@@ -128,7 +127,7 @@
           "keywords": [
             "database administrator",
             "database administration",
-            "\bdba\b",
+            "\\bdba\\b",
             "database engineer"
           ]
         }
@@ -191,7 +190,7 @@
       "slug": "marketing",
       "keywords": [
         "marketing",
-        "\bseo\b",
+        "\\bseo\\b",
         "copywriter",
         "social media"
       ],
@@ -209,7 +208,7 @@
         {
           "slug": "seo",
           "keywords": [
-            "\bseo\b",
+            "\\bseo\\b",
             "search engine optimization",
             "seo specialist",
             "seo manager"
@@ -306,15 +305,15 @@
           "slug": "c_suite",
           "keywords": [
             "chief executive officer",
-            "\bceo\b",
+            "\\bceo\\b",
             "chief technology officer",
-            "\bcto\b",
+            "\\bcto\\b",
             "chief operating officer",
-            "\bcoo\b",
+            "\\bcoo\\b",
             "chief product officer",
-            "\bcpo\b",
+            "\\bcpo\\b",
             "chief marketing officer",
-            "\bcmo\b"
+            "\\bcmo\\b"
           ]
         },
         {
@@ -350,8 +349,8 @@
       "keywords": [
         "designer",
         "design",
-        "\bux\b",
-        "\bui\b"
+        "\\bux\\b",
+        "\\bui\\b"
       ],
       "subcategories": [
         {

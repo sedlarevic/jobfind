@@ -76,7 +76,7 @@ func (c *Crawler) CrawlAll() []model.CompanyCrawlResult {
 			jobPosting, err := c.processJobToJobPosting(job, company)
 			if err != nil {
 				processingErrs = append(processingErrs,
-					fmt.Errorf("process job $q: %w", job.URL, err),
+					fmt.Errorf("process job %q: %w", job.URL, err),
 				)
 
 				slog.Error("job processing failed",
@@ -144,7 +144,7 @@ func (c *Crawler) CrawlCompany(companyName string) (*model.CompanyCrawlResult, e
 
 		if err != nil {
 			processingErrs = append(processingErrs,
-				fmt.Errorf("process job $q: %w", job.URL, err),
+				fmt.Errorf("process job %q: %w", job.URL, err),
 			)
 
 			slog.Error("job processing failed",
@@ -167,7 +167,7 @@ func (c *Crawler) CrawlCompany(companyName string) (*model.CompanyCrawlResult, e
 	return &model.CompanyCrawlResult{
 		Company:     company,
 		JobPostings: jobPostings,
-		Err:         err,
+		Err:         errors.Join(processingErrs...),
 	}, nil
 }
 
