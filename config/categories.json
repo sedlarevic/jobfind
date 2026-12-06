@@ -9,7 +9,7 @@
         "backend",
         "frontend",
         "full[- ]?stack",
-        "devops",
+        "devops"
       ],
       "subcategories": [
         {

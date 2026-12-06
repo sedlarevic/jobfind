@@ -4,6 +4,6 @@ type CrawledJob struct {
 	Title       string
 	Description string
 	URL         string
-	Location    *string
+	Location    string
 	Country     string
 }

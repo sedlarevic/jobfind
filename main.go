@@ -56,11 +56,6 @@ func main() {
 	// init repository
 	repo := repository.NewPostgresRepository(ctx, pool)
 
-	if err != nil {
-		slog.Error("repository init failed", "error", err)
-		os.Exit(1)
-	}
-
 	// init services
 	jobPostingService := service.NewJobPostingService(repo)
 
