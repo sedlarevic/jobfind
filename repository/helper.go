@@ -1,5 +1,7 @@
 package repository
 
+// NOTE: THIS FILE IS DEPRECATED, IT WILL BE DELETED
+
 import (
 	"context"
 	"fmt"
