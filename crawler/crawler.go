@@ -178,5 +178,5 @@ func (c *Crawler) processJobToJobPosting(job model.CrawledJob, company model.Com
 		return model.JobPosting{}, err
 	}
 
-	return jobPosting, err
+	return jobPosting, nil
 }

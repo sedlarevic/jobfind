@@ -54,7 +54,7 @@ func main() {
 	slog.Info("database connection established")
 
 	// init repository
-	repo := repository.NewPostgresRepository(ctx, pool)
+	repo := repository.NewPostgresRepository(pool)
 
 	// init services
 	jobPostingService := service.NewJobPostingService(repo)

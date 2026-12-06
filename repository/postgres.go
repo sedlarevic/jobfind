@@ -28,7 +28,7 @@ type PostgresRepository struct {
 	pool *pgxpool.Pool
 }
 
-func NewPostgresRepository(ctx context.Context, pool *pgxpool.Pool) *PostgresRepository {
+func NewPostgresRepository(pool *pgxpool.Pool) *PostgresRepository {
 	pr := &PostgresRepository{
 		pool: pool,
 	}
