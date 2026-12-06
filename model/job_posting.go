@@ -5,15 +5,23 @@ import (
 )
 
 type JobPosting struct {
-	ID          int64     `json:"id"`
-	CompanyName string    `json:"companyName"`
-	Title       string    `json:"title"`
-	URL         string    `json:"url"`
-	Description string    `json:"description"`
-	FirstSeen   time.Time `json:"firstSeen"`
-	LastSeen    time.Time `json:"lastSeen"`
-	Active      bool      `json:"active"`
-	Embedding   []float32 `json:"embedding,omitempty"`
+	ID           int64     `json:"id"`
+	Title        string    `json:"title"`
+	CompanyName  string    `json:"company_name"`
+	Description  string    `json:"description"`
+	URL          string    `json:"url"`
+	FirstSeen    time.Time `json:"first_seen"`
+	LastSeen     time.Time `json:"last_seen"`
+	IsActive     bool      `json:"is_active"`
+	Source       string    `json:"source"`
+	Country      string    `json:"country"`
+	Category     string    `json:"category"`
+	SubCategory  string    `json:"subcategory"`
+	WorkingModel string    `json:"working_model"`
+	Experience   string    `json:"experience"`
+	Location     string    `json:"location,omitempty"`
+	Embedding    []float32 `json:"embedding,omitempty"`
+	CreatedAt    time.Time `json:"created_at"`
 }
 
 func (jp *JobPosting) String() string {
