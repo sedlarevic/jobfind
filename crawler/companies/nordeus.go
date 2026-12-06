@@ -45,6 +45,10 @@ func CrawlNordeus(url string) ([]model.CrawledJob, error) {
 		title := strings.TrimSpace(e.ChildText("h1"))
 
 		if title == "" || crawledText == "" {
+			errs = append(errs, fmt.Errorf(
+				"missing job title or description: %s",
+				e.Request.URL,
+			))
 			return
 		}
 
