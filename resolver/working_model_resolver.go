@@ -42,34 +42,26 @@ func LoadWorkingModelConfig(filePath string) (model.WorkingModelConfig, error) {
 	return config, nil
 }
 
-func (r *WorkingModelResolver) Resolve(title string, description string) (string, error) {
+func (r *WorkingModelResolver) Resolve(title string, description string) string {
 	title = strings.ToLower(title)
+
+	for _, category := range r.config.WorkingModels {
+		match := category.Keywords.Match(title)
+		if match {
+			return category.Slug
+		}
+	}
+
 	description = strings.ToLower(description)
 
 	for _, category := range r.config.WorkingModels {
-		match, err := matchesAny(title, category.Keywords)
-		if err != nil {
-			return "", err
-		}
-
+		match := category.Keywords.Match(description)
 		if match {
-			return category.Slug, nil
+			return category.Slug
 		}
 	}
-
-	for _, category := range r.config.WorkingModels {
-		match, err := matchesAny(description, category.Keywords)
-		if err != nil {
-			return "", err
-		}
-
-		if match {
-			return category.Slug, nil
-		}
-	}
-
 	// TODO: Better log message that there is no keyword match
 	slog.Debug("No keyword match for", "title", title)
 
-	return r.config.Fallback, nil
+	return r.config.Fallback
 }

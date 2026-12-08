@@ -40,40 +40,34 @@ func LoadCategoryConfig(filePath string) (model.CategoryConfig, error) {
 	return categoryConfig, nil
 }
 
-func (r *CategoryResolver) Resolve(title string, description string) (string, error) {
+func (r *CategoryResolver) Resolve(title string, description string) string {
 	title = strings.ToLower(title)
-	description = strings.ToLower(description)
 
 	for _, category := range r.config.Categories {
-		match, err := matchesAny(title, category.Keywords)
-		if err != nil {
-			return "", err
-		}
+		match := category.Keywords.Match(title)
 
 		if match {
-			return category.Slug, nil
+			return category.Slug
 		}
 	}
 
+	description = strings.ToLower(description)
+
 	for _, category := range r.config.Categories {
-		match, err := matchesAny(description, category.Keywords)
-		if err != nil {
-			return "", err
-		}
+		match := category.Keywords.Match(description)
 
 		if match {
-			return category.Slug, nil
+			return category.Slug
 		}
 	}
 	// TODO: Better log message that there is no keyword match
 	slog.Debug("No keyword match for", "title", title)
 
-	return r.config.Fallback, nil
+	return r.config.Fallback
 }
 
 func (r *CategoryResolver) ResolveSubcategory(categorySlug string, title string, description string) (string, error) {
 	title = strings.ToLower(title)
-	description = strings.ToLower(description)
 
 	c, ok := r.findCategoryBySlug(categorySlug)
 
@@ -82,21 +76,17 @@ func (r *CategoryResolver) ResolveSubcategory(categorySlug string, title string,
 	}
 
 	for _, subcategory := range c.Subcategories {
-		match, err := matchesAny(title, subcategory.Keywords)
-		if err != nil {
-			return "", err
-		}
+		match := subcategory.Keywords.Match(title)
 
 		if match {
 			return subcategory.Slug, nil
 		}
 	}
 
+	description = strings.ToLower(description)
+
 	for _, subcategory := range c.Subcategories {
-		match, err := matchesAny(description, subcategory.Keywords)
-		if err != nil {
-			return "", err
-		}
+		match := subcategory.Keywords.Match(description)
 
 		if match {
 			return subcategory.Slug, nil
