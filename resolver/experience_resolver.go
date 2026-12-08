@@ -42,34 +42,29 @@ func LoadExperienceConfig(filePath string) (model.ExperienceConfig, error) {
 	return config, nil
 }
 
-func (r *ExperienceResolver) Resolve(title string, description string) (string, error) {
+func (r *ExperienceResolver) Resolve(title string, description string) string {
 	title = strings.ToLower(title)
-	description = strings.ToLower(description)
 
 	for _, experience := range r.config.Experiences {
-		match, err := matchesAny(title, experience.Keywords)
-		if err != nil {
-			return "", err
-		}
+		match := experience.Keywords.Match(title)
 
 		if match {
-			return experience.Slug, nil
+			return experience.Slug
 		}
 	}
 
+	description = strings.ToLower(description)
+
 	for _, experience := range r.config.Experiences {
-		match, err := matchesAny(description, experience.Keywords)
-		if err != nil {
-			return "", err
-		}
+		match := experience.Keywords.Match(description)
 
 		if match {
-			return experience.Slug, nil
+			return experience.Slug
 		}
 	}
 
 	// TODO: Better log message that there is no keyword match
 	slog.Debug("No keyword match for", "title", title)
 
-	return r.config.Fallback, nil
+	return r.config.Fallback
 }

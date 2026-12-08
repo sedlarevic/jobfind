@@ -7,7 +7,6 @@ import (
 	"jobfind/model"
 	"log/slog"
 	"os"
-	"regexp"
 	"strings"
 )
 
@@ -43,38 +42,17 @@ func LoadSourceConfig(filePath string) (model.SourceConfig, error) {
 	return config, nil
 }
 
-func (r *SourceResolver) Resolve(url string) (string, error) {
+func (r *SourceResolver) Resolve(url string) string {
 	url = strings.ToLower(url)
 
 	for _, source := range r.config.Sources {
-		match, err := matchesAny(url, source.Keywords)
-		if err != nil {
-			return "", err
-		}
-
+		match := source.Keywords.Match(url)
 		if match {
-			return source.Slug, nil
+			return source.Slug
 		}
 	}
-
 	// TODO: Better log message that there is no keyword match
 	slog.Debug("No keyword match for", "url", url)
 
-	return r.config.Fallback, nil
-}
-
-func matchesAny(text string, patterns []string) (bool, error) {
-
-	for _, p := range patterns {
-		matched, err := regexp.MatchString(p, text)
-		if err != nil {
-			return false, err
-		}
-
-		if matched {
-			return true, nil
-		}
-	}
-
-	return false, nil
+	return r.config.Fallback
 }
