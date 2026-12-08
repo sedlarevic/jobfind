@@ -66,20 +66,16 @@ func (r *CategoryResolver) Resolve(title string, description string) string {
 	return r.config.Fallback
 }
 
-func (r *CategoryResolver) ResolveSubcategory(categorySlug string, title string, description string) (string, error) {
+func (r *CategoryResolver) ResolveSubcategory(categorySlug string, title string, description string) string {
 	title = strings.ToLower(title)
 
-	c, ok := r.findCategoryBySlug(categorySlug)
-
-	if !ok {
-		return "", fmt.Errorf("category with slug %q not found", categorySlug)
-	}
+	c := r.findCategoryBySlug(categorySlug)
 
 	for _, subcategory := range c.Subcategories {
 		match := subcategory.Keywords.Match(title)
 
 		if match {
-			return subcategory.Slug, nil
+			return subcategory.Slug
 		}
 	}
 
@@ -89,22 +85,22 @@ func (r *CategoryResolver) ResolveSubcategory(categorySlug string, title string,
 		match := subcategory.Keywords.Match(description)
 
 		if match {
-			return subcategory.Slug, nil
+			return subcategory.Slug
 		}
 	}
 
 	// TODO: Better log message that there is no keyword match
 	slog.Debug("No keyword match for", "title", title)
 
-	return r.config.Fallback, nil
+	return r.config.Fallback
 }
 
-func (r *CategoryResolver) findCategoryBySlug(slug string) (model.Category, bool) {
+func (r *CategoryResolver) findCategoryBySlug(slug string) model.Category {
 	for _, c := range r.config.Categories {
 		if c.Slug == slug {
-			return c, true
+			return c
 		}
 	}
 
-	return model.Category{}, false
+	return model.Category{}
 }
