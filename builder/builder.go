@@ -22,33 +22,12 @@ func NewJobBuilder() (*JobBuilder, error) {
 }
 
 func (jb *JobBuilder) Build(company model.Company, crawledJob model.CrawledJob) (model.JobPosting, error) {
-	// TODO: Handle errors!
-	category, err := jb.resolver.CategoryResolver.Resolve(crawledJob.Title, crawledJob.Description)
-	if err != nil {
-		return model.JobPosting{}, err
-	}
 
-	subcategory, err := jb.resolver.CategoryResolver.ResolveSubcategory(category, crawledJob.Title, crawledJob.Description)
-	if err != nil {
-
-		return model.JobPosting{}, err
-	}
-
-	workingModel, err := jb.resolver.WorkingModelResolver.Resolve(crawledJob.Title, crawledJob.Description)
-	if err != nil {
-
-		return model.JobPosting{}, err
-	}
-
-	experience, err := jb.resolver.ExperienceResolver.Resolve(crawledJob.Title, crawledJob.Description)
-	if err != nil {
-		return model.JobPosting{}, err
-	}
-
-	source, err := jb.resolver.SourceResolver.Resolve(crawledJob.URL)
-	if err != nil {
-		return model.JobPosting{}, err
-	}
+	category := jb.resolver.CategoryResolver.Resolve(crawledJob.Title, crawledJob.Description)
+	subcategory := jb.resolver.CategoryResolver.ResolveSubcategory(category, crawledJob.Title, crawledJob.Description)
+	workingModel := jb.resolver.WorkingModelResolver.Resolve(crawledJob.Title, crawledJob.Description)
+	experience := jb.resolver.ExperienceResolver.Resolve(crawledJob.Title, crawledJob.Description)
+	source := jb.resolver.SourceResolver.Resolve(crawledJob.URL)
 
 	now := time.Now()
 
