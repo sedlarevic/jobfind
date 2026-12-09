@@ -1,0 +1,36 @@
+goos: darwin
+goarch: arm64
+pkg: jobfind/resolver
+cpu: Apple M1
+BenchmarkResolve/title_match-8         	   51868	     20287 ns/op	   28922 B/op	     222 allocs/op
+BenchmarkResolve/title_match-8         	   61191	     19706 ns/op	   28938 B/op	     222 allocs/op
+BenchmarkResolve/title_match-8         	   61318	     19604 ns/op	   28947 B/op	     222 allocs/op
+BenchmarkResolve/title_match-8         	   61232	     19594 ns/op	   28942 B/op	     222 allocs/op
+BenchmarkResolve/title_match-8         	   61000	     19607 ns/op	   28933 B/op	     222 allocs/op
+BenchmarkResolve/title_match-8         	   60999	     19652 ns/op	   28941 B/op	     222 allocs/op
+BenchmarkResolve/title_match-8         	   61246	     19598 ns/op	   28946 B/op	     222 allocs/op
+BenchmarkResolve/title_match-8         	   61119	     19613 ns/op	   28943 B/op	     222 allocs/op
+BenchmarkResolve/title_match-8         	   61039	     19681 ns/op	   28937 B/op	     222 allocs/op
+BenchmarkResolve/title_match-8         	   61142	     19637 ns/op	   28947 B/op	     222 allocs/op
+BenchmarkResolve/description_match-8   	    1608	    753395 ns/op	   68103 B/op	     573 allocs/op
+BenchmarkResolve/description_match-8   	    1597	    749789 ns/op	   68151 B/op	     573 allocs/op
+BenchmarkResolve/description_match-8   	    1606	    750862 ns/op	   68057 B/op	     573 allocs/op
+BenchmarkResolve/description_match-8   	    1604	    748239 ns/op	   68011 B/op	     573 allocs/op
+BenchmarkResolve/description_match-8   	    1585	    751282 ns/op	   68106 B/op	     573 allocs/op
+BenchmarkResolve/description_match-8   	    1594	    747835 ns/op	   68128 B/op	     573 allocs/op
+BenchmarkResolve/description_match-8   	    1603	    750378 ns/op	   68080 B/op	     573 allocs/op
+BenchmarkResolve/description_match-8   	    1603	    751603 ns/op	   68243 B/op	     573 allocs/op
+BenchmarkResolve/description_match-8   	    1579	    808335 ns/op	   68059 B/op	     573 allocs/op
+BenchmarkResolve/description_match-8   	    1534	    762746 ns/op	   68088 B/op	     573 allocs/op
+BenchmarkResolve/no_match-8            	    1476	   1040469 ns/op	   72094 B/op	     613 allocs/op
+BenchmarkResolve/no_match-8            	    1053	    976555 ns/op	   72040 B/op	     613 allocs/op
+BenchmarkResolve/no_match-8            	    1375	    953941 ns/op	   72089 B/op	     613 allocs/op
+BenchmarkResolve/no_match-8            	    1297	    882982 ns/op	   72049 B/op	     613 allocs/op
+BenchmarkResolve/no_match-8            	    1408	    877995 ns/op	   72187 B/op	     613 allocs/op
+BenchmarkResolve/no_match-8            	    1333	    911225 ns/op	   72098 B/op	     613 allocs/op
+BenchmarkResolve/no_match-8            	    1412	    893720 ns/op	   72028 B/op	     613 allocs/op
+BenchmarkResolve/no_match-8            	    1339	    933055 ns/op	   72014 B/op	     613 allocs/op
+BenchmarkResolve/no_match-8            	    1401	    909241 ns/op	   72083 B/op	     613 allocs/op
+BenchmarkResolve/no_match-8            	    1288	    868225 ns/op	   72138 B/op	     613 allocs/op
+PASS
+ok  	jobfind/resolver	36.752s
