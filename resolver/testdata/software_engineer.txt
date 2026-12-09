@@ -1,0 +1,76 @@
+WHY WE NEED YOU:
+
+We are looking for a Software Engineer to help us build technology that powers engaging gaming experiences for millions of players around the world.
+
+Our mission is to create games that bring people together through competition, creativity and meaningful interactions. We believe that technology plays a fundamental role in delivering experiences that players can enjoy every day.
+
+You will become part of a multidisciplinary team where engineers, designers, artists and product managers work together to solve complex problems and continuously improve our games.
+
+We encourage experimentation, technical curiosity and ownership. Our teams have the freedom to explore different approaches, challenge existing solutions and contribute ideas that shape the future of our products.
+
+WHAT YOU WILL DO:
+
+- Design, implement and maintain reliable software systems.
+- Develop backend services that support gameplay features and player interactions.
+- Collaborate with game designers to translate gameplay concepts into technical solutions.
+- Improve system performance, scalability and reliability.
+- Investigate technical issues and identify their underlying causes.
+- Participate in architectural discussions and technical decision-making.
+- Develop automated tests to ensure software quality.
+- Contribute to the continuous improvement of engineering practices.
+- Build tools that help development teams work more efficiently.
+- Monitor production systems and investigate unexpected application behavior.
+- Participate in code reviews and provide constructive feedback.
+- Evaluate technologies that could improve our products and development processes.
+- Document technical decisions and share knowledge across engineering teams.
+- Work closely with product teams to identify opportunities for improving player satisfaction.
+
+WHAT WE ARE LOOKING FOR:
+
+- Strong understanding of algorithms and data structures.
+- Knowledge of software development principles and design practices.
+- Proficiency in programming languages such as Go, Java, C++, C# or Python.
+- Understanding of relational databases and data modeling.
+- Familiarity with distributed systems and network communication.
+- Understanding of concurrency and asynchronous programming.
+- Ability to write maintainable, readable and testable code.
+- Familiarity with debugging and performance profiling tools.
+- Understanding of HTTP APIs and service-oriented architectures.
+- Strong analytical and problem-solving skills.
+- Ability to communicate technical concepts clearly.
+- A collaborative mindset and willingness to learn.
+- Curiosity about technology and how complex systems work.
+- Attention to detail and a pragmatic approach to problem-solving.
+
+BONUS POINTS:
+
+- Familiarity with game development and multiplayer systems.
+- Knowledge of cloud infrastructure and containerization.
+- Familiarity with PostgreSQL, Redis and message queues.
+- Understanding of real-time communication protocols.
+- Contributions to open-source projects.
+- Personal software engineering projects.
+- Interest in game design, player behavior and interactive entertainment.
+- Familiarity with continuous integration and deployment practices.
+
+HOW WE WORK:
+
+Our engineering culture is built around collaboration, trust and continuous improvement. We believe that technical decisions should be driven by evidence, experimentation and a clear understanding of the problems we are trying to solve.
+
+We encourage everyone to participate in technical discussions, share ideas and take responsibility for the quality of our products.
+
+We value simple solutions to complex problems and believe that maintainability is an essential part of building sustainable software.
+
+WHAT WE OFFER:
+
+- Flexible working arrangements.
+- Private healthcare coverage.
+- Professional development opportunities.
+- Access to technical conferences and workshops.
+- Equipment suited to your preferred development environment.
+- Additional vacation days.
+- Sports and wellness activities.
+- A collaborative and comfortable office environment.
+- Opportunities to contribute to games enjoyed by players worldwide.
+
+We are passionate about creating products that make a difference. If you enjoy solving challenging technical problems, exploring new ideas and building meaningful experiences, we would love to hear from you.
