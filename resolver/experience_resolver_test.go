@@ -1,14 +1,16 @@
 package resolver
 
 import (
+	"os"
 	"testing"
 )
 
 const (
-	testExperienceConfigPath = "../config/experiences.json"
+	testExperienceConfigPath    = "../config/experiences.json"
+	softwareEngineerFixturePath = "./testdata/software_engineer.txt"
 )
 
-func TestResolve(t *testing.T) {
+func TestExperienceResolve(t *testing.T) {
 	tests := []struct {
 		name        string
 		title       string
@@ -128,7 +130,14 @@ func TestResolve(t *testing.T) {
 	}
 }
 
-func BenchmarkResolve(b *testing.B) {
+func BenchmarkExperienceResolve(b *testing.B) {
+	data, err := os.ReadFile(softwareEngineerFixturePath)
+	if err != nil {
+		b.Fatalf("job description load failed for path %q: %v", softwareEngineerFixturePath, err)
+	}
+
+	baseDescription := string(data)
+
 	benchmarks := []struct {
 		name        string
 		title       string
@@ -138,216 +147,19 @@ func BenchmarkResolve(b *testing.B) {
 		{
 			"title_match",
 			"Senior software engineer",
-			`WHY WE NEED YOU:
-
-We are looking for a passionate Software Engineer to join our game development team and help us create memorable experiences for millions of players around the world.
-
-At our studio, we believe that great games are built by curious people who enjoy solving challenging problems, experimenting with new ideas and working together towards a common goal. You will have the opportunity to contribute to products that are played globally, work with talented individuals across different disciplines and make decisions that directly impact the player experience.
-
-Our engineering teams are responsible for building reliable, scalable and maintainable systems that support the continuous development of our games. We value ownership, technical excellence, open communication and a willingness to learn from both successes and failures.
-
-WHAT YOU WILL DO:
-
-- Design, develop and maintain scalable backend systems that support millions of active players.
-- Collaborate with game designers, artists, product managers and other engineers to deliver engaging gameplay experiences.
-- Build reliable services that handle player progression, matchmaking, game economy and social interactions.
-- Participate in technical discussions and contribute to architectural decisions.
-- Investigate performance bottlenecks and improve the reliability of existing systems.
-- Write clean, maintainable and well-tested code that can evolve alongside our products.
-- Take ownership of features throughout their entire development lifecycle, from initial design to production deployment.
-- Monitor application performance and investigate unexpected behavior in production environments.
-- Continuously improve our development tools, workflows and engineering practices.
-- Participate in code reviews and share technical knowledge with your teammates.
-- Experiment with new technologies and evaluate their potential benefits for our products.
-- Work closely with data analysts to understand player behavior and identify opportunities for improvement.
-
-WHAT WE ARE LOOKING FOR:
-
-- Strong understanding of computer science fundamentals, including algorithms, data structures and object-oriented programming.
-- Experience developing applications using languages such as Go, Java, C++, C# or Python.
-- Understanding of distributed systems, concurrency and asynchronous programming.
-- Familiarity with relational databases and database optimization techniques.
-- Ability to reason about software architecture and make informed technical decisions.
-- Understanding of networking concepts, HTTP APIs and communication between services.
-- Experience with automated testing, debugging and performance profiling.
-- Ability to break down complex problems into smaller, manageable tasks.
-- A pragmatic approach to software development and a willingness to challenge existing solutions.
-- Strong communication skills and the ability to collaborate effectively within a multidisciplinary team.
-- Curiosity, attention to detail and a genuine interest in understanding how things work.
-- Comfortable working in an environment where requirements evolve and experimentation is encouraged.
-
-BONUS POINTS:
-
-- Previous experience in game development or working on large-scale consumer products.
-- Familiarity with cloud infrastructure and containerized applications.
-- Experience working with PostgreSQL, Redis or message-oriented systems.
-- Understanding of game economy, multiplayer systems or real-time communication.
-- Contributions to open-source software or personal engineering projects.
-- Passion for video games and interactive entertainment.
-
-WHAT WE OFFER:
-
-We believe that people do their best work when they have the freedom to explore, experiment and grow. Our culture encourages continuous learning, constructive feedback and meaningful collaboration.
-
-You will have access to professional development opportunities, technical workshops, conferences and resources that support your personal and professional growth.
-
-We provide flexible working arrangements, private healthcare, additional vacation days, equipment of your choice and a comfortable working environment designed to encourage creativity and collaboration.
-
-Our office brings together people from different backgrounds who share a passion for technology, games and building products that make a difference.
-
-EXPERIENCE REQUIREMENTS:
-
-The ideal candidate should have at least 5+ years of professional software development experience, preferably working on complex backend systems or large-scale applications.
-
-If you are excited about solving interesting technical challenges and creating products enjoyed by millions of people, we would love to hear from you.`,
+			baseDescription,
 			"senior",
 		},
 		{
 			"description_match",
 			"Software Engineer",
-			`WHY WE NEED YOU:
-
-We are looking for a passionate Software Engineer to join our game development team and help us create memorable experiences for millions of players around the world.
-
-At our studio, we believe that great games are built by curious people who enjoy solving challenging problems, experimenting with new ideas and working together towards a common goal. You will have the opportunity to contribute to products that are played globally, work with talented individuals across different disciplines and make decisions that directly impact the player experience.
-
-Our engineering teams are responsible for building reliable, scalable and maintainable systems that support the continuous development of our games. We value ownership, technical excellence, open communication and a willingness to learn from both successes and failures.
-
-WHAT YOU WILL DO:
-
-- Design, develop and maintain scalable backend systems that support millions of active players.
-- Collaborate with game designers, artists, product managers and other engineers to deliver engaging gameplay experiences.
-- Build reliable services that handle player progression, matchmaking, game economy and social interactions.
-- Participate in technical discussions and contribute to architectural decisions.
-- Investigate performance bottlenecks and improve the reliability of existing systems.
-- Write clean, maintainable and well-tested code that can evolve alongside our products.
-- Take ownership of features throughout their entire development lifecycle, from initial design to production deployment.
-- Monitor application performance and investigate unexpected behavior in production environments.
-- Continuously improve our development tools, workflows and engineering practices.
-- Participate in code reviews and share technical knowledge with your teammates.
-- Experiment with new technologies and evaluate their potential benefits for our products.
-- Work closely with data analysts to understand player behavior and identify opportunities for improvement.
-
-WHAT WE ARE LOOKING FOR:
-
-- Strong understanding of computer science fundamentals, including algorithms, data structures and object-oriented programming.
-- Experience developing applications using languages such as Go, Java, C++, C# or Python.
-- Understanding of distributed systems, concurrency and asynchronous programming.
-- Familiarity with relational databases and database optimization techniques.
-- Ability to reason about software architecture and make informed technical decisions.
-- Understanding of networking concepts, HTTP APIs and communication between services.
-- Experience with automated testing, debugging and performance profiling.
-- Ability to break down complex problems into smaller, manageable tasks.
-- A pragmatic approach to software development and a willingness to challenge existing solutions.
-- Strong communication skills and the ability to collaborate effectively within a multidisciplinary team.
-- Curiosity, attention to detail and a genuine interest in understanding how things work.
-- Comfortable working in an environment where requirements evolve and experimentation is encouraged.
-
-BONUS POINTS:
-
-- Previous experience in game development or working on large-scale consumer products.
-- Familiarity with cloud infrastructure and containerized applications.
-- Experience working with PostgreSQL, Redis or message-oriented systems.
-- Understanding of game economy, multiplayer systems or real-time communication.
-- Contributions to open-source software or personal engineering projects.
-- Passion for video games and interactive entertainment.
-
-WHAT WE OFFER:
-
-We believe that people do their best work when they have the freedom to explore, experiment and grow. Our culture encourages continuous learning, constructive feedback and meaningful collaboration.
-
-You will have access to professional development opportunities, technical workshops, conferences and resources that support your personal and professional growth.
-
-We provide flexible working arrangements, private healthcare, additional vacation days, equipment of your choice and a comfortable working environment designed to encourage creativity and collaboration.
-
-Our office brings together people from different backgrounds who share a passion for technology, games and building products that make a difference.
-
-EXPERIENCE REQUIREMENTS:
-
-The ideal candidate should have at least 5+ years of professional software development experience, preferably working on complex backend systems or large-scale applications.
-
-If you are excited about solving interesting technical challenges and creating products enjoyed by millions of people, we would love to hear from you.`,
+			baseDescription + "\n\nAt least 5+ years of professional software development experience.",
 			"senior",
 		},
 		{
 			"no_match",
 			"Software Engineer",
-			`WHY WE NEED YOU:
-
-We are looking for a Software Engineer to help us build technology that powers engaging gaming experiences for millions of players around the world.
-
-Our mission is to create games that bring people together through competition, creativity and meaningful interactions. We believe that technology plays a fundamental role in delivering experiences that players can enjoy every day.
-
-You will become part of a multidisciplinary team where engineers, designers, artists and product managers work together to solve complex problems and continuously improve our games.
-
-We encourage experimentation, technical curiosity and ownership. Our teams have the freedom to explore different approaches, challenge existing solutions and contribute ideas that shape the future of our products.
-
-WHAT YOU WILL DO:
-
-- Design, implement and maintain reliable software systems.
-- Develop backend services that support gameplay features and player interactions.
-- Collaborate with game designers to translate gameplay concepts into technical solutions.
-- Improve system performance, scalability and reliability.
-- Investigate technical issues and identify their underlying causes.
-- Participate in architectural discussions and technical decision-making.
-- Develop automated tests to ensure software quality.
-- Contribute to the continuous improvement of engineering practices.
-- Build tools that help development teams work more efficiently.
-- Monitor production systems and investigate unexpected application behavior.
-- Participate in code reviews and provide constructive feedback.
-- Evaluate technologies that could improve our products and development processes.
-- Document technical decisions and share knowledge across engineering teams.
-- Work closely with product teams to identify opportunities for improving player satisfaction.
-
-WHAT WE ARE LOOKING FOR:
-
-- Strong understanding of algorithms and data structures.
-- Knowledge of software development principles and design practices.
-- Proficiency in programming languages such as Go, Java, C++, C# or Python.
-- Understanding of relational databases and data modeling.
-- Familiarity with distributed systems and network communication.
-- Understanding of concurrency and asynchronous programming.
-- Ability to write maintainable, readable and testable code.
-- Familiarity with debugging and performance profiling tools.
-- Understanding of HTTP APIs and service-oriented architectures.
-- Strong analytical and problem-solving skills.
-- Ability to communicate technical concepts clearly.
-- A collaborative mindset and willingness to learn.
-- Curiosity about technology and how complex systems work.
-- Attention to detail and a pragmatic approach to problem-solving.
-
-BONUS POINTS:
-
-- Familiarity with game development and multiplayer systems.
-- Knowledge of cloud infrastructure and containerization.
-- Familiarity with PostgreSQL, Redis and message queues.
-- Understanding of real-time communication protocols.
-- Contributions to open-source projects.
-- Personal software engineering projects.
-- Interest in game design, player behavior and interactive entertainment.
-- Familiarity with continuous integration and deployment practices.
-
-HOW WE WORK:
-
-Our engineering culture is built around collaboration, trust and continuous improvement. We believe that technical decisions should be driven by evidence, experimentation and a clear understanding of the problems we are trying to solve.
-
-We encourage everyone to participate in technical discussions, share ideas and take responsibility for the quality of our products.
-
-We value simple solutions to complex problems and believe that maintainability is an essential part of building sustainable software.
-
-WHAT WE OFFER:
-
-- Flexible working arrangements.
-- Private healthcare coverage.
-- Professional development opportunities.
-- Access to technical conferences and workshops.
-- Equipment suited to your preferred development environment.
-- Additional vacation days.
-- Sports and wellness activities.
-- A collaborative and comfortable office environment.
-- Opportunities to contribute to games enjoyed by players worldwide.
-
-We are passionate about creating products that make a difference. If you enjoy solving challenging technical problems, exploring new ideas and building meaningful experiences, we would love to hear from you.`,
+			baseDescription,
 			"unknown",
 		},
 	}
