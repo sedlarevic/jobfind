@@ -4,31 +4,31 @@
     {
       "slug": "ashby",
       "keywords": [
-        "ashbyhq"
+        "[./]ashbyhq\\.com([/:?#]|$)"
       ]
     },
     {
       "slug": "lever",
       "keywords": [
-        "lever"
+        "[./]lever\\.co([/:?#]|$)"
       ]
     },
     {
       "slug": "bamboohr",
       "keywords": [
-        "bamboohr"
+        "[./]bamboohr\\.com([/:?#]|$)"
       ]
     },
     {
       "slug": "greenhouse",
       "keywords": [
-        "greenhouse"
+        "[./]greenhouse\\.io([/:?#]|$)"
       ]
     },
     {
       "slug": "smart_recruiters",
       "keywords": [
-        "smartrecruiters"
+        "[./]smartrecruiters\\.com([/:?#]|$)"
       ]
     }
   ]
