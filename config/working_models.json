@@ -4,27 +4,23 @@
     {
       "slug": "hybrid",
       "keywords": [
-        "\\bhybrid\\b",
-        "hybrid model",
-        "hybrid work",
-        "hybrid working"
+        "\\bhybrid\\b"
       ]
     },
     {
       "slug": "remote",
       "keywords": [
         "\\bremote\\b",
-        "remote work",
-        "work remotely",
-        "fully remote"
+        "\\bwork(?:ing)? remotely\\b",
+        "\\b100% work from home\\b"
       ]
     },
     {
-      "slug": "on_site",
+      "slug": "onsite",
       "keywords": [
-        "on[- ]?site",
-        "in[- ]?office",
-        "office[- ]based"
+        "\\bon[- ]?site\\b",
+        "\\bin[- ]?office\\b",
+        "\\boffice[- ]based\\b"
       ]
     }
   ]
