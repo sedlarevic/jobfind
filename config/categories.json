@@ -2,95 +2,18 @@
   "fallback": "unknown",
   "categories": [
     {
-      "slug": "software_engineering",
-      "keywords": [
-        "software engineer",
-        "software developer",
-        "backend",
-        "frontend",
-        "full[- ]?stack",
-        "devops"
-      ],
-      "subcategories": [
-        {
-          "slug": "backend",
-          "keywords": [
-            "back[- ]?end",
-            "server[- ]?side",
-            "api developer",
-            "api engineer"
-          ]
-        },
-        {
-          "slug": "frontend",
-          "keywords": [
-            "front[- ]?end",
-            "ui developer",
-            "web developer"
-          ]
-        },
-        {
-          "slug": "fullstack",
-          "keywords": [
-            "full[- ]?stack"
-          ]
-        },
-        {
-          "slug": "devops",
-          "keywords": [
-            "devops",
-            "site reliability",
-            "\\bsre\\b",
-            "platform engineer",
-            "infrastructure engineer",
-            "cloud engineer"
-          ]
-        },
-        {
-          "slug": "mobile",
-          "keywords": [
-            "mobile developer",
-            "mobile engineer",
-            "android developer",
-            "android engineer",
-            "ios developer",
-            "ios engineer",
-            "flutter developer",
-            "react native"
-          ]
-        },
-        {
-          "slug": "qa",
-          "keywords": [
-            "quality assurance",
-            "qa engineer",
-            "qa developer",
-            "test engineer",
-            "software tester",
-            "test automation",
-            "automation engineer"
-          ]
-        },
-        {
-          "slug": "security",
-          "keywords": [
-            "security engineer",
-            "cyber ?security",
-            "application security",
-            "\\bappsec\\b",
-            "security analyst",
-            "penetration tester",
-            "pentester"
-          ]
-        }
-      ]
-    },
-    {
       "slug": "data",
       "keywords": [
-        "data analyst",
-        "data scientist",
-        "data engineer"
+        "\\bdata (analyst|scientist|engineer)\\b",
+        "\\bdata (science|analytics|engineering)\\b",
+        "\\bdata platform engineer\\b",
+        "\\bdatabase admin(istrator|istration)?\\b",
+        "\\bdatabase engineer\\b",
+        "\\bdba\\b",
+        "\\betl engineer\\b",
+        "\\bbusiness intelligence analyst\\b",
+        "\\bbi analyst\\b",
+        "\\banalytics specialist\\b"
       ],
       "subcategories": [
         {
@@ -136,10 +59,14 @@
     {
       "slug": "ai",
       "keywords": [
-        "machine learning",
-        "ml engineer",
-        "ai engineer",
-        "artificial intelligence"
+        "\\bmachine learning\\b",
+        "\\bartificial intelligence\\b",
+        "\\b(ai|ml|mlops|llm|genai) engineer\\b",
+        "\\b(ai|ml) researcher\\b",
+        "\\bai research\\b",
+        "\\bai engineering\\b",
+        "\\bcomputer vision\\b",
+        "\\bvision engineer\\b"
       ],
       "subcategories": [
         {
@@ -189,10 +116,18 @@
     {
       "slug": "marketing",
       "keywords": [
-        "marketing",
+        "\\bmarketing (specialist|manager|analyst|coordinator|associate|lead|director)\\b",
+        "\\bmarketing (operations|ops|automation|analytics)\\b",
+        "\\b(digital|performance|growth|content|product|email) marketing\\b",
         "\\bseo\\b",
-        "copywriter",
-        "social media"
+        "\\bsearch engine optimization\\b",
+        "\\bcopywrit(er|ing)\\b",
+        "\\bcontent (writer|writing)\\b",
+        "\\bsocial media\\b",
+        "\\bcommunity manager\\b",
+        "\\bbrand (manager|management|strategist)\\b",
+        "\\bbranding manager\\b",
+        "\\bmarket (analyst|analysis|research)\\b"
       ],
       "subcategories": [
         {
@@ -255,12 +190,18 @@
     {
       "slug": "management",
       "keywords": [
-        "product manager",
-        "project manager",
-        "engineering manager",
-        "scrum master",
-        "program manager",
-        "producer"
+        "\\b(product|project|engineering|program|development|technical) manager\\b",
+        "\\b(data|operations|sales) manager\\b",
+        "\\bsoftware development manager\\b",
+        "\\bproduct owner\\b",
+        "\\bscrum master\\b",
+        "\\bagile coach\\b",
+        "\\bproducer\\b",
+        "\\bhead of (data|operations|sales)\\b",
+        "\\bdirector of data\\b",
+        "\\bsales director\\b",
+        "\\bchief (executive|technology|operating|product|marketing) officer\\b",
+        "\\b(ceo|cto|coo|cpo|cmo)\\b"
       ],
       "subcategories": [
         {
@@ -345,12 +286,113 @@
       ]
     },
     {
+      "slug": "software_engineering",
+      "keywords": [
+        "\\bsoftware (engineer|developer)s?\\b",
+        "\\b(back[- ]?end|front[- ]?end|full[- ]?stack)\\b",
+        "\\bdevops\\b",
+        "\\bsre\\b",
+        "\\bsite reliability\\b",
+        "\\b(platform|infrastructure|cloud) engineer\\b",
+        "\\b(server[- ]?side|api|web|ui) (developer|engineer)\\b",
+        "\\b(mobile|android|ios|flutter) (developer|engineer)\\b",
+        "\\breact native\\b",
+        "\\bqa\\b",
+        "\\bquality assurance\\b",
+        "\\btest engineer\\b",
+        "\\bsoftware tester\\b",
+        "\\btest automation\\b",
+        "\\bsecurity (engineer|analyst)\\b",
+        "\\bcyber[- ]?security\\b",
+        "\\bapplication security\\b",
+        "\\bappsec\\b",
+        "\\bpenetration tester\\b",
+        "\\bpentester\\b"
+      ],
+      "subcategories": [
+        {
+          "slug": "backend",
+          "keywords": [
+            "back[- ]?end",
+            "server[- ]?side",
+            "api developer",
+            "api engineer"
+          ]
+        },
+        {
+          "slug": "frontend",
+          "keywords": [
+            "front[- ]?end",
+            "ui developer",
+            "web developer"
+          ]
+        },
+        {
+          "slug": "fullstack",
+          "keywords": [
+            "full[- ]?stack"
+          ]
+        },
+        {
+          "slug": "devops",
+          "keywords": [
+            "devops",
+            "site reliability",
+            "\\bsre\\b",
+            "platform engineer",
+            "infrastructure engineer",
+            "cloud engineer"
+          ]
+        },
+        {
+          "slug": "mobile",
+          "keywords": [
+            "mobile developer",
+            "mobile engineer",
+            "android developer",
+            "android engineer",
+            "ios developer",
+            "ios engineer",
+            "flutter developer",
+            "react native"
+          ]
+        },
+        {
+          "slug": "qa",
+          "keywords": [
+            "quality assurance",
+            "qa engineer",
+            "qa developer",
+            "test engineer",
+            "software tester",
+            "test automation",
+            "automation engineer"
+          ]
+        },
+        {
+          "slug": "security",
+          "keywords": [
+            "security engineer",
+            "cyber ?security",
+            "application security",
+            "\\bappsec\\b",
+            "security analyst",
+            "penetration tester",
+            "pentester"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "design",
       "keywords": [
-        "designer",
-        "design",
-        "\\bux\\b",
-        "\\bui\\b"
+        "\\bdesigner\\b",
+        "\\b(ux|ui) (design|research|researcher)\\b",
+        "\\bproduct design\\b",
+        "\\bgraphic design\\b",
+        "\\buser experience (design|research|researcher)\\b",
+        "\\buser interface design\\b",
+        "\\buser researcher\\b"
       ],
       "subcategories": [
         {
