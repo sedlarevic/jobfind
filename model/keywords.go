@@ -5,11 +5,10 @@ import (
 	"fmt"
 	"regexp"
 	"slices"
-	"strings"
 )
 
 type Keywords struct {
-	regex *regexp.Regexp
+	regex []*regexp.Regexp
 }
 
 func (kw *Keywords) UnmarshalJSON(data []byte) error {
@@ -29,21 +28,31 @@ func (kw *Keywords) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("empty string sent")
 	}
 
-	patterns := strings.Join(res, "|")
+	tempRegex := make([]*regexp.Regexp, 0, len(res))
 
-	regex, err := regexp.Compile(patterns)
-	if err != nil {
-		return err
+	for _, r := range res {
+		pattern, err := regexp.Compile(r)
+
+		if err != nil {
+			return err
+		}
+
+		tempRegex = append(tempRegex, pattern)
 	}
 
-	kw.regex = regex
+	kw.regex = tempRegex
 
 	return nil
 }
 
 func (kw *Keywords) Match(text string) bool {
-	if kw.regex == nil {
-		return false
+	for _, pattern := range kw.regex {
+
+		matched := pattern.MatchString(text)
+		if matched {
+			return true
+		}
+
 	}
-	return kw.regex.MatchString(text)
+	return false
 }
