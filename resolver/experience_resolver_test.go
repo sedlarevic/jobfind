@@ -106,10 +106,7 @@ func TestExperienceResolve(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			got, err := resolver.Resolve(test.title, test.description)
-			if err != nil {
-				t.Fatalf("resolve failed: %q: %v", test.name, err)
-			}
+			got := resolver.Resolve(test.title, test.description)
 
 			if got != test.want {
 				t.Errorf(
@@ -170,11 +167,8 @@ func BenchmarkExperienceResolve(b *testing.B) {
 	for _, benchmark := range benchmarks {
 		b.Run(benchmark.name, func(b *testing.B) {
 			for b.Loop() {
-				res, err := resolver.Resolve(benchmark.title, benchmark.description)
+				res := resolver.Resolve(benchmark.title, benchmark.description)
 
-				if err != nil {
-					b.Fatalf("benchmark failed: %q: %v", benchmark.name, err)
-				}
 				if res != benchmark.want {
 					b.Fatalf("benchmark failed: %q - got: %q want: %q", benchmark.name, res, benchmark.want)
 				}

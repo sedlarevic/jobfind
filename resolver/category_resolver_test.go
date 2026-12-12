@@ -62,10 +62,7 @@ func TestCategoryResolve(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			got, err := resolver.Resolve(test.title, test.description)
-			if err != nil {
-				t.Fatalf("resolve failed: %q: %v", test.name, err)
-			}
+			got := resolver.Resolve(test.title, test.description)
 
 			if got != test.want {
 				t.Errorf(
@@ -159,15 +156,9 @@ func TestSubcategoryResolve(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			category, err := resolver.Resolve(test.title, test.description)
-			if err != nil {
-				t.Fatalf("category resolution failed: %q: %v", test.name, err)
-			}
+			category := resolver.Resolve(test.title, test.description)
 
-			got, err := resolver.ResolveSubcategory(category, test.title, test.description)
-			if err != nil {
-				t.Fatalf("subcategory resolution failed: %q: %v", test.name, err)
-			}
+			got := resolver.ResolveSubcategory(category, test.title, test.description)
 
 			if got != test.want {
 				t.Errorf(
@@ -240,11 +231,8 @@ func BenchmarkCategoryResolve(b *testing.B) {
 	for _, benchmark := range benchmarks {
 		b.Run(benchmark.name, func(b *testing.B) {
 			for b.Loop() {
-				res, err := resolver.Resolve(benchmark.title, benchmark.description)
+				res := resolver.Resolve(benchmark.title, benchmark.description)
 
-				if err != nil {
-					b.Fatalf("benchmark failed: %q: %v", benchmark.name, err)
-				}
 				if res != benchmark.want {
 					b.Fatalf("benchmark failed: %q - got: %q want: %q", benchmark.name, res, benchmark.want)
 				}
@@ -317,10 +305,7 @@ func BenchmarkSubcategoryResolve(b *testing.B) {
 	for _, benchmark := range benchmarks {
 		b.Run(benchmark.name, func(b *testing.B) {
 			for b.Loop() {
-				res, err := resolver.ResolveSubcategory(benchmark.category, benchmark.title, benchmark.description)
-				if err != nil {
-					b.Fatalf("benchmark subcategory resolution failed: %q: %v", benchmark.name, err)
-				}
+				res := resolver.ResolveSubcategory(benchmark.category, benchmark.title, benchmark.description)
 
 				if res != benchmark.want {
 					b.Fatalf("benchmark failed: %q - got: %q want: %q", benchmark.name, res, benchmark.want)
