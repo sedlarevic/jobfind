@@ -5,10 +5,6 @@ import (
 	"testing"
 )
 
-const (
-	testWorkingModelConfigPath = "../config/working_models.json"
-)
-
 func TestWorkingModelResolve(t *testing.T) {
 
 	tests := []struct {
@@ -130,9 +126,9 @@ func TestWorkingModelResolve(t *testing.T) {
 }
 
 func BenchmarkWorkingModelResolve(b *testing.B) {
-	data, err := os.ReadFile(softwareEngineerFixturePath)
+	data, err := os.ReadFile(testSoftwareEngineerFixturePath)
 	if err != nil {
-		b.Fatalf("job description load failed for path %q: %v", softwareEngineerFixturePath, err)
+		b.Fatalf("job description load failed for path %q: %v", testSoftwareEngineerFixturePath, err)
 	}
 
 	baseDescription := string(data)

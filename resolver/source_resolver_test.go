@@ -4,10 +4,6 @@ import (
 	"testing"
 )
 
-const (
-	testSourceConfigPath = "../config/sources.json"
-)
-
 func TestSourceResolve(t *testing.T) {
 
 	tests := []struct {

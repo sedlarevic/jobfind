@@ -5,11 +5,6 @@ import (
 	"testing"
 )
 
-const (
-	testExperienceConfigPath    = "../config/experiences.json"
-	softwareEngineerFixturePath = "./testdata/software_engineer.txt"
-)
-
 func TestExperienceResolve(t *testing.T) {
 	tests := []struct {
 		name        string
@@ -131,9 +126,9 @@ func TestExperienceResolve(t *testing.T) {
 }
 
 func BenchmarkExperienceResolve(b *testing.B) {
-	data, err := os.ReadFile(softwareEngineerFixturePath)
+	data, err := os.ReadFile(testSoftwareEngineerFixturePath)
 	if err != nil {
-		b.Fatalf("job description load failed for path %q: %v", softwareEngineerFixturePath, err)
+		b.Fatalf("job description load failed for path %q: %v", testSoftwareEngineerFixturePath, err)
 	}
 
 	baseDescription := string(data)
