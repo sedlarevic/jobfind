@@ -1,0 +1,24 @@
+goos: darwin
+goarch: arm64
+pkg: jobfind/resolver
+cpu: Apple M1
+                                      │ experience_before_regex.txt │ experience_after_regex_combined.txt  │ experience_after_regex_separate.txt │
+                                      │           sec/op            │    sec/op     vs base                │   sec/op     vs base                │
+ExperienceResolve/title_match-8                       25.820µ ± 21%   3.101µ ±  4%  -87.99% (p=0.000 n=10)   3.641µ ± 9%  -85.90% (p=0.000 n=10)
+ExperienceResolve/description_match-8                  725.8µ ±  5%   669.7µ ± 18%   -7.73% (p=0.019 n=10)   735.5µ ± 6%        ~ (p=0.912 n=10)
+ExperienceResolve/no_match-8                           828.5µ ±  0%   747.0µ ±  1%   -9.85% (p=0.000 n=10)   804.2µ ± 2%   -2.93% (p=0.000 n=10)
+geomean                                                249.5µ         115.8µ        -53.60%                  129.1µ       -48.24%
+
+                                      │ experience_before_regex.txt │ experience_after_regex_combined.txt  │ experience_after_regex_separate.txt  │
+                                      │            B/op             │     B/op      vs base                │     B/op      vs base                │
+ExperienceResolve/title_match-8                       28966.50 ± 0%     24.00 ± 0%  -99.92% (p=0.000 n=10)     24.00 ± 0%  -99.92% (p=0.000 n=10)
+ExperienceResolve/description_match-8                 66.501Ki ± 0%   4.794Ki ± 0%  -92.79% (p=0.000 n=10)   4.796Ki ± 0%  -92.79% (p=0.000 n=10)
+ExperienceResolve/no_match-8                          70.223Ki ± 0%   4.791Ki ± 0%  -93.18% (p=0.000 n=10)   4.791Ki ± 1%  -93.18% (p=0.000 n=10)
+geomean                                                50.93Ki          833.0       -98.40%                    833.1       -98.40%
+
+                                      │ experience_before_regex.txt │ experience_after_regex_combined.txt │ experience_after_regex_separate.txt │
+                                      │          allocs/op          │  allocs/op   vs base                │  allocs/op   vs base                │
+ExperienceResolve/title_match-8                        222.000 ± 0%    1.000 ± 0%  -99.55% (p=0.000 n=10)    1.000 ± 0%  -99.55% (p=0.000 n=10)
+ExperienceResolve/description_match-8                  573.000 ± 0%    2.000 ± 0%  -99.65% (p=0.000 n=10)    2.000 ± 0%  -99.65% (p=0.000 n=10)
+ExperienceResolve/no_match-8                           613.000 ± 0%    3.000 ± 0%  -99.51% (p=0.000 n=10)    3.000 ± 0%  -99.51% (p=0.000 n=10)
+geomean                                                  427.2         1.817       -99.57%                   1.817       -99.57%

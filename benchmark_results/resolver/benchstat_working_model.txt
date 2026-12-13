@@ -1,0 +1,24 @@
+goos: darwin
+goarch: arm64
+pkg: jobfind/resolver
+cpu: Apple M1
+                                        │ working_model_bofore_regex.txt │ woking_model_after_regex_combined.txt │ woking_model_after_regex_separate.txt │
+                                        │             sec/op             │    sec/op      vs base                │    sec/op      vs base                │
+WorkingModelResolve/title_match-8                            8.704µ ± 0%    1.739µ ±  5%  -80.02% (p=0.000 n=10)     1.004µ ± 7%  -88.47% (p=0.000 n=10)
+WorkingModelResolve/description_match-8                      146.8µ ± 9%    239.9µ ± 16%  +63.43% (p=0.000 n=10)     127.4µ ± 0%  -13.21% (p=0.000 n=10)
+WorkingModelResolve/no_match-8                               447.0µ ± 3%    396.0µ ±  1%  -11.41% (p=0.000 n=10)     426.4µ ± 1%   -4.60% (p=0.000 n=10)
+geomean                                                      82.96µ         54.87µ        -33.87%                    37.92µ       -54.29%
+
+                                        │ working_model_bofore_regex.txt │ woking_model_after_regex_combined.txt │ woking_model_after_regex_separate.txt │
+                                        │              B/op              │     B/op       vs base                │     B/op       vs base                │
+WorkingModelResolve/title_match-8                           9528.50 ± 0%      48.00 ± 0%  -99.50% (p=0.000 n=10)      48.00 ± 0%  -99.50% (p=0.000 n=10)
+WorkingModelResolve/description_match-8                    29.685Ki ± 0%    4.778Ki ± 0%  -83.90% (p=0.000 n=10)    4.780Ki ± 0%  -83.90% (p=0.000 n=10)
+WorkingModelResolve/no_match-8                             45.703Ki ± 0%    4.803Ki ± 0%  -89.49% (p=0.000 n=10)    4.803Ki ± 0%  -89.49% (p=0.000 n=10)
+geomean                                                     23.28Ki         1.025Ki       -95.60%                   1.025Ki       -95.60%
+
+                                        │ working_model_bofore_regex.txt │ woking_model_after_regex_combined.txt │ woking_model_after_regex_separate.txt │
+                                        │           allocs/op            │   allocs/op    vs base                │   allocs/op    vs base                │
+WorkingModelResolve/title_match-8                            42.000 ± 0%      1.000 ± 0%  -97.62% (p=0.000 n=10)      1.000 ± 0%  -97.62% (p=0.000 n=10)
+WorkingModelResolve/description_match-8                     213.000 ± 0%      2.000 ± 0%  -99.06% (p=0.000 n=10)      2.000 ± 0%  -99.06% (p=0.000 n=10)
+WorkingModelResolve/no_match-8                              345.000 ± 0%      3.000 ± 0%  -99.13% (p=0.000 n=10)      3.000 ± 0%  -99.13% (p=0.000 n=10)
+geomean                                                       145.6           1.817       -98.75%                     1.817       -98.75%

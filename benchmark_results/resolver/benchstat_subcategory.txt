@@ -1,0 +1,30 @@
+goos: darwin
+goarch: arm64
+pkg: jobfind/resolver
+cpu: Apple M1
+                                             │ subcategory_before_regex.txt │  subcategory_after_regex_combined.txt  │ subcategory_after_regex_separate.txt │
+                                             │            sec/op            │    sec/op      vs base                 │    sec/op     vs base                │
+SubcategoryResolve/title_first_match-8                         7579.5n ± 1%     220.8n ± 1%   -97.09% (p=0.000 n=10)   237.8n ± 17%  -96.86% (p=0.000 n=10)
+SubcategoryResolve/title_last_match-8                          50.889µ ± 0%     3.088µ ± 1%   -93.93% (p=0.000 n=10)   1.529µ ± 17%  -97.00% (p=0.000 n=10)
+SubcategoryResolve/description_first_match-8                   58.680µ ± 0%   270.225µ ± 0%  +360.51% (p=0.000 n=10)   9.093µ ±  3%  -84.50% (p=0.000 n=10)
+SubcategoryResolve/description_last_match-8                     451.0µ ± 0%    1570.2µ ± 1%  +248.14% (p=0.000 n=10)   375.9µ ±  4%  -16.65% (p=0.002 n=10)
+SubcategoryResolve/no_match-8                                   460.3µ ± 0%    1694.1µ ± 8%  +268.07% (p=0.000 n=10)   380.2µ ±  3%  -17.39% (p=0.000 n=10)
+geomean                                                         85.98µ          54.71µ        -36.37%                  13.64µ        -84.13%
+
+                                             │ subcategory_before_regex.txt │ subcategory_after_regex_combined.txt │ subcategory_after_regex_separate.txt │
+                                             │             B/op             │     B/op      vs base                │     B/op      vs base                │
+SubcategoryResolve/title_first_match-8                         8729.00 ± 0%     24.00 ± 0%  -99.73% (p=0.000 n=10)     24.00 ± 0%  -99.73% (p=0.000 n=10)
+SubcategoryResolve/title_last_match-8                        108684.50 ± 0%     16.00 ± 0%  -99.99% (p=0.000 n=10)     16.00 ± 0%  -99.99% (p=0.000 n=10)
+SubcategoryResolve/description_first_match-8                 121.356Ki ± 0%   4.790Ki ± 0%  -96.05% (p=0.000 n=10)   4.813Ki ± 0%  -96.03% (p=0.000 n=10)
+SubcategoryResolve/description_last_match-8                  218.385Ki ± 0%   4.861Ki ± 2%  -97.77% (p=0.000 n=10)   4.777Ki ± 0%  -97.81% (p=0.000 n=10)
+SubcategoryResolve/no_match-8                                229.777Ki ± 0%   4.955Ki ± 2%  -97.84% (p=0.000 n=10)   4.794Ki ± 0%  -97.91% (p=0.000 n=10)
+geomean                                                        88.76Ki          543.8       -99.40%                    538.9       -99.41%
+
+                                             │ subcategory_before_regex.txt │ subcategory_after_regex_combined.txt │ subcategory_after_regex_separate.txt │
+                                             │          allocs/op           │  allocs/op    vs base                │  allocs/op    vs base                │
+SubcategoryResolve/title_first_match-8                          25.000 ± 0%     1.000 ± 0%  -96.00% (p=0.000 n=10)     1.000 ± 0%  -96.00% (p=0.000 n=10)
+SubcategoryResolve/title_last_match-8                          745.000 ± 0%     1.000 ± 0%  -99.87% (p=0.000 n=10)     1.000 ± 0%  -99.87% (p=0.000 n=10)
+SubcategoryResolve/description_first_match-8                   852.000 ± 0%     2.000 ± 0%  -99.77% (p=0.000 n=10)     2.000 ± 0%  -99.77% (p=0.000 n=10)
+SubcategoryResolve/description_last_match-8                   1572.000 ± 0%     2.000 ± 0%  -99.87% (p=0.000 n=10)     2.000 ± 0%  -99.87% (p=0.000 n=10)
+SubcategoryResolve/no_match-8                                 1657.000 ± 0%     3.000 ± 0%  -99.82% (p=0.000 n=10)     3.000 ± 0%  -99.82% (p=0.000 n=10)
+geomean                                                          528.8          1.644       -99.69%                    1.644       -99.69%
