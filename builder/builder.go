@@ -31,6 +31,13 @@ func (jb *JobBuilder) Build(company model.Company, crawledJob model.CrawledJob) 
 
 	now := time.Now()
 
+	if crawledJob.Countries == nil {
+		crawledJob.Countries = []string{}
+	}
+	if crawledJob.Locations == nil {
+		crawledJob.Locations = []string{}
+	}
+
 	return model.JobPosting{
 		Title:        crawledJob.Title,
 		CompanyName:  company.Name,
@@ -40,8 +47,8 @@ func (jb *JobBuilder) Build(company model.Company, crawledJob model.CrawledJob) 
 		LastSeen:     now,
 		IsActive:     true,
 		Source:       source,
-		Country:      crawledJob.Country,
-		Location:     crawledJob.Location,
+		Countries:    crawledJob.Countries,
+		Locations:    crawledJob.Locations,
 		Category:     category,
 		SubCategory:  subcategory,
 		WorkingModel: workingModel,

@@ -12,8 +12,14 @@ func Normalize(s string) string {
 }
 
 func NormalizeJob(job model.CrawledJob) model.CrawledJob {
-	job.Country = strings.ToLower(job.Country)
-	job.Location = strings.ToLower(job.Location)
+
+	for i, c := range job.Countries {
+		job.Countries[i] = strings.ToLower(c)
+	}
+
+	for i, l := range job.Locations {
+		job.Locations[i] = strings.ToLower(l)
+	}
 
 	return job
 }
