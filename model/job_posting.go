@@ -14,12 +14,12 @@ type JobPosting struct {
 	LastSeen     time.Time `json:"last_seen"`
 	IsActive     bool      `json:"is_active"`
 	Source       string    `json:"source"`
-	Country      string    `json:"country"`
+	Countries    []string  `json:"countries"`
 	Category     string    `json:"category"`
 	SubCategory  string    `json:"subcategory"`
 	WorkingModel string    `json:"working_model"`
 	Experience   string    `json:"experience"`
-	Location     string    `json:"location,omitempty"`
+	Locations    []string  `json:"locations"`
 	Embedding    []float32 `json:"embedding,omitempty"`
 	CreatedAt    time.Time `json:"created_at"`
 }
