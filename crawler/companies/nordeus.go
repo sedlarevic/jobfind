@@ -57,8 +57,8 @@ func CrawlNordeus(url string) ([]model.CrawledJob, error) {
 			Title:       title,
 			Description: crawledText,
 			URL:         curURL,
-			Country:     "Serbia",
-			Location:    "Belgrade",
+			Countries:   []string{"Serbia"},
+			Locations:   []string{"Belgrade"},
 		}
 
 		crawledJobs = append(crawledJobs, crawledJob)
