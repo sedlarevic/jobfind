@@ -41,7 +41,7 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 
 	tx, err := pr.pool.Begin(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("begin refresh transaction for %s: %w", company, err)
+		return nil, fmt.Errorf("begin refresh transaction for %s: %w", company.Name, err)
 	}
 
 	defer tx.Rollback(ctx)
@@ -75,12 +75,12 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 			last_seen,
 			is_active,
 			source,
-			location,
+			locations,
 			category,
 			subcategory,
 			working_model,
 			experience,
-			country,
+			countries,
 			company_id
 		)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) 
@@ -91,12 +91,12 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 		last_seen = NOW(),
 		is_active = TRUE,
 		source = EXCLUDED.source,
-		location = EXCLUDED.location,
+		locations = EXCLUDED.locations,
 		category = EXCLUDED.category,
 		subcategory = EXCLUDED.subcategory,
 		working_model = EXCLUDED.working_model,
 		experience = EXCLUDED.experience,
-		country = EXCLUDED.country,
+		countries = EXCLUDED.countries,
 		company_id = EXCLUDED.company_id,
 		embedding = CASE
 			WHEN job_postings.title IS DISTINCT FROM EXCLUDED.title
@@ -107,8 +107,8 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 		RETURNING xmax = 0;`,
 			job.Title, job.URL, job.Description, job.FirstSeen,
 			job.LastSeen, job.IsActive, job.Source,
-			job.Location, job.Category, job.SubCategory,
-			job.WorkingModel, job.Experience, job.Country, companyID).Scan(&inserted)
+			job.Locations, job.Category, job.SubCategory,
+			job.WorkingModel, job.Experience, job.Countries, companyID).Scan(&inserted)
 
 		if err != nil {
 			return nil, fmt.Errorf("upsert job %q for company %s: %w", job.Title, company, err)
@@ -149,7 +149,7 @@ func (pr *PostgresRepository) RefreshCompany(ctx context.Context, company model.
 func (pr *PostgresRepository) GetAllActive(ctx context.Context) ([]model.JobPosting, error) {
 
 	rows, err := pr.pool.Query(ctx, `
-	SELECT j.id, c.name, j.title, j.url, j.description, j.first_seen, j.last_seen, j.is_active, j.category, j.subcategory, j.country, j.location, j.working_model, j.experience, j.source
+	SELECT j.id, c.name, j.title, j.url, j.description, j.first_seen, j.last_seen, j.is_active, j.category, j.subcategory, j.countries, j.locations, j.working_model, j.experience, j.source
 	FROM job_postings j
 	JOIN companies c ON j.company_id = c.id
 	WHERE is_active = TRUE;
@@ -177,8 +177,8 @@ func (pr *PostgresRepository) GetAllActive(ctx context.Context) ([]model.JobPost
 			&job.IsActive,
 			&job.Category,
 			&job.SubCategory,
-			&job.Country,
-			&job.Location,
+			&job.Countries,
+			&job.Locations,
 			&job.WorkingModel,
 			&job.Experience,
 			&job.Source,
@@ -210,8 +210,8 @@ func (pr *PostgresRepository) SearchJobs(ctx context.Context, embedding []float3
 			j.is_active,
 			j.category,
 			j.subcategory,
-			j.country,
-			j.location,
+			j.countries,
+			j.locations,
 			j.working_model,
 			j.experience,
 			j.source
@@ -241,8 +241,8 @@ func (pr *PostgresRepository) SearchJobs(ctx context.Context, embedding []float3
 			&job.IsActive,
 			&job.Category,
 			&job.SubCategory,
-			&job.Country,
-			&job.Location,
+			&job.Countries,
+			&job.Locations,
 			&job.WorkingModel,
 			&job.Experience,
 			&job.Source,
@@ -275,8 +275,8 @@ func (pr *PostgresRepository) GetJobByID(ctx context.Context, id int64) (*model.
 			j.is_active,
 			j.category,
 			j.subcategory,
-			j.country,
-			j.location,
+			j.countries,
+			j.locations,
 			j.working_model,
 			j.experience,
 			j.source
@@ -293,8 +293,8 @@ func (pr *PostgresRepository) GetJobByID(ctx context.Context, id int64) (*model.
 		&job.IsActive,
 		&job.Category,
 		&job.SubCategory,
-		&job.Country,
-		&job.Location,
+		&job.Countries,
+		&job.Locations,
 		&job.WorkingModel,
 		&job.Experience,
 		&job.Source,
