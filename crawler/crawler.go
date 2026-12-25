@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"jobfind/builder"
+	"jobfind/crawler/ats"
 	"jobfind/crawler/companies"
 	"jobfind/model"
 	"jobfind/preprocessing"
@@ -35,6 +36,15 @@ func NewCrawler() (*Crawler, error) {
 			"NORDEUS": {
 				careersURL: "https://nordeus.com/open-positions/",
 				crawlFunc:  companies.CrawlNordeus,
+			},
+			"SPORTING_ROCK": {
+				careersURL: "https://www.sportingrock.com/careers",
+				crawlFunc:  companies.CrawlSportingRock,
+			},
+
+			"RHO": {
+				careersURL: "rho",
+				crawlFunc:  ats.CrawlAshby,
 			},
 			// Add new companies and their functions
 		},

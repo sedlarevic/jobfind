@@ -21,5 +21,7 @@ func NormalizeJob(job model.CrawledJob) model.CrawledJob {
 		job.Locations[i] = strings.ToLower(l)
 	}
 
+	job.WorkingModel = strings.ToLower(job.WorkingModel)
+
 	return job
 }

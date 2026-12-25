@@ -65,21 +65,21 @@ func TestWorkingModelResolve(t *testing.T) {
 		{"office_based_substring", "Developer", "Maintain OfficeBasedSystems.", "hybrid"},
 
 		// Fallback
-		{"no_match", "Software Engineer", "Building distributed systems.", "hybrid"},
-		{"empty_input", "", "", "hybrid"},
-		{"whitespace_input", "   ", " \n\t ", "hybrid"},
-		{"punctuation_only", "---", "...", "hybrid"},
-		{"unicode_input", "ソフトウェアエンジニア", "", "hybrid"},
+		{"no_match", "Software Engineer", "Building distributed systems.", "unknown"},
+		{"empty_input", "", "", "unknown"},
+		{"whitespace_input", "   ", " \n\t ", "unknown"},
+		{"punctuation_only", "---", "...", "unknown"},
+		{"unicode_input", "ソフトウェアエンジニア", "", "unknown"},
 
 		// Contextual false positives
-		{"remote_server", "Software Engineer", "Maintain remote servers.", "hybrid"},
-		{"remote_procedure_call", "Software Engineer", "Experience with remote procedure calls.", "hybrid"},
-		{"remote_desktop", "IT Specialist", "Experience with remote desktop software.", "hybrid"},
-		{"remote_control", "Embedded Engineer", "Develop remote control systems.", "hybrid"},
-		{"remote_sensing", "Research Engineer", "Experience with remote sensing technologies.", "hybrid"},
-		{"remote_team", "Software Engineer", "Collaborate with remote teams.", "hybrid"},
-		{"negated_remote", "Software Engineer", "This position is not remote.", "hybrid"},
-		{"onsite_clients", "Software Engineer", "Occasional on-site visits to clients.", "hybrid"},
+		{"remote_server", "Software Engineer", "Maintain remote servers.", "unknown"},
+		{"remote_procedure_call", "Software Engineer", "Experience with remote procedure calls.", "unknown"},
+		{"remote_desktop", "IT Specialist", "Experience with remote desktop software.", "unknown"},
+		{"remote_control", "Embedded Engineer", "Develop remote control systems.", "unknown"},
+		{"remote_sensing", "Research Engineer", "Experience with remote sensing technologies.", "unknown"},
+		{"remote_team", "Software Engineer", "Collaborate with remote teams.", "unknown"},
+		{"negated_remote", "Software Engineer", "This position is not remote.", "unknown"},
+		{"onsite_clients", "Software Engineer", "Occasional on-site visits to clients.", "unknown"},
 
 		// Configuration order takes priority
 		{"config_hybrid_over_remote", "Hybrid / Remote Developer", "", "hybrid"},
