@@ -29,18 +29,8 @@
       "slug": "senior",
       "keywords": [
         "\\bsenior\\b",
-        "\\b(?:[5-9]|[1-9][0-9])(?:\\s*\\+)?\\s+years?\\b"
-      ]
-    },
-    {
-      "slug": "lead",
-      "keywords": [
-        "\\blead\\b"
-      ]
-    },
-    {
-      "slug": "executive",
-      "keywords": [
+        "\\b(?:[5-9]|[1-9][0-9])(?:\\s*\\+)?\\s+years?\\b",
+        "\\blead\\b",
         "\\bexecutive\\b"
       ]
     }

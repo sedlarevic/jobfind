@@ -127,9 +127,25 @@
         "\\bcommunity manager\\b",
         "\\bbrand (manager|management|strategist)\\b",
         "\\bbranding manager\\b",
-        "\\bmarket (analyst|analysis|research)\\b"
+        "\\bmarket (analyst|analysis|research)\\b",
+        "\\bproduct marketer\\b",
+        "\\bacquisition marketing\\b"
       ],
       "subcategories": [
+        {
+          "slug": "growth_marketing",
+          "keywords": [
+            "\\bgrowth marketing\\b",
+            "\\bacquisition marketing\\b"
+          ]
+        },
+        {
+          "slug": "product_marketing",
+          "keywords": [
+            "\\bproduct marketing\\b",
+            "\\bproduct marketer\\b"
+          ]
+        },
         {
           "slug": "market_analysis",
           "keywords": [
@@ -286,6 +302,287 @@
       ]
     },
     {
+      "slug": "sales",
+      "keywords": [
+        "\\baccount executive\\b",
+        "\\bsales executive\\b",
+        "\\bsales representative\\b",
+        "\\b(?:advisor|adviser)\\s*[,–—:-]?\\s*startup banking\\b",
+        "\\bbusiness development (manager|associate|specialist|lead|representative|executive|director)\\b",
+        "\\b(?:startup|commercial|business) banking gtm\\b",
+        "\\bpartnerships? (lead|manager|director|specialist|associate)\\b",
+        "\\bhead of partnerships\\b",
+        "\\bfund banking lead\\b",
+        "\\bpartner development (manager|lead)\\b",
+        "\\bsales development (representative|associate|specialist|lead)\\b",
+        "\\bbusiness development representative\\b",
+        "\\b(sdr|bdr)\\b"
+      ],
+      "subcategories": [
+        {
+          "slug": "account_executive",
+          "keywords": [
+            "\\baccount executive\\b",
+            "\\bsales executive\\b",
+            "\\bsales representative\\b",
+            "\\b(?:advisor|adviser)\\s*[,–—:-]?\\s*startup banking\\b"
+          ]
+        },
+        {
+          "slug": "sales_development",
+          "keywords": [
+            "\\bsales development (representative|associate|specialist|lead)\\b",
+            "\\bbusiness development representative\\b",
+            "\\b(sdr|bdr)\\b"
+          ]
+        },
+        {
+          "slug": "business_development",
+          "keywords": [
+            "\\bbusiness development (manager|associate|specialist|lead|representative|executive|director)\\b",
+            "\\b(?:startup|commercial|business) banking gtm\\b"
+          ]
+        },
+        {
+          "slug": "partnerships",
+          "keywords": [
+            "\\bpartnerships? (lead|manager|director|specialist|associate)\\b",
+            "\\bhead of partnerships\\b",
+            "\\bfund banking lead\\b",
+            "\\bpartner development (manager|lead)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "human_resources",
+      "keywords": [
+        "\\b(?:technical |corporate |contract )?recruiter\\b",
+        "\\b(?:talent acquisition|recruitment|recruiting) (specialist|manager|partner|lead|associate|coordinator|director)\\b",
+        "\\btalent (partner|associate|specialist|coordinator)\\b",
+        "\\btalent sourcer\\b",
+        "\\bpeople (partner|operations|ops)\\b",
+        "\\b(?:hr|human resources) (business partner|partner|manager|generalist|specialist|coordinator|associate|director)\\b",
+        "\\bhrbp\\b"
+      ],
+      "subcategories": [
+        {
+          "slug": "recruitment",
+          "keywords": [
+            "\\b(?:technical |corporate |contract )?recruiter\\b",
+            "\\b(?:talent acquisition|recruitment|recruiting) (specialist|manager|partner|lead|associate|coordinator|director)\\b",
+            "\\btalent (partner|associate|specialist|coordinator)\\b",
+            "\\btalent sourcer\\b"
+          ]
+        },
+        {
+          "slug": "people_operations",
+          "keywords": [
+            "\\bpeople (partner|operations|ops)\\b",
+            "\\b(?:hr|human resources) (business partner|partner|manager|generalist|specialist|coordinator|associate|director)\\b",
+            "\\bhrbp\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "customer_success",
+      "keywords": [
+        "\\b(?:key |technical |strategic )?account manager\\b",
+        "\\baccount management (specialist|associate|lead)\\b",
+        "\\b(?:customer|client) (?:service|support) (associate|representative|specialist|agent|manager|lead|engineer)\\b",
+        "\\bcustomer care (associate|representative|specialist|agent)\\b",
+        "\\bclient engagement manager\\b",
+        "\\b(?:client|customer) onboarding (specialist|manager|associate|lead)\\b",
+        "\\bimplementation (manager|specialist|consultant|engineer|associate|lead)\\b",
+        "\\b(?:customer|client) success (manager|associate|specialist|lead|partner|director)\\b",
+        "\\bhead of customer success\\b"
+      ],
+      "subcategories": [
+        {
+          "slug": "account_management",
+          "keywords": [
+            "\\b(?:key |technical |strategic )?account manager\\b",
+            "\\baccount management (specialist|associate|lead)\\b"
+          ]
+        },
+        {
+          "slug": "customer_support",
+          "keywords": [
+            "\\b(?:customer|client) (?:service|support) (associate|representative|specialist|agent|manager|lead|engineer)\\b",
+            "\\bcustomer care (associate|representative|specialist|agent)\\b"
+          ]
+        },
+        {
+          "slug": "implementation",
+          "keywords": [
+            "\\bclient engagement manager\\b",
+            "\\b(?:client|customer) onboarding (specialist|manager|associate|lead)\\b",
+            "\\bimplementation (manager|specialist|consultant|engineer|associate|lead)\\b"
+          ]
+        },
+        {
+          "slug": "customer_success_management",
+          "keywords": [
+            "\\b(?:customer|client) success (manager|associate|specialist|lead|partner|director)\\b",
+            "\\bhead of customer success\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "finance",
+      "keywords": [
+        "\\b(?:staff |senior |junior |tax |financial )?accountant\\b",
+        "\\baccounting (manager|specialist|associate|analyst|clerk|director)\\b",
+        "\\bbookkeeper\\b",
+        "\\bfinancial controller\\b",
+        "\\btreasury (analyst|manager|specialist|associate|director)\\b",
+        "\\btreasurer\\b",
+        "\\b(?:financial|investment|wealth|treasury) advis[eo]r\\b",
+        "\\bwealth manager\\b",
+        "\\binvestment advis[eo]r representative\\b",
+        "\\bfinancial analyst\\b",
+        "\\bfinance (analyst|manager|associate|specialist)\\b",
+        "\\bfp\\s*&\\s*a\\b",
+        "\\bfinancial planning and analysis\\b"
+      ],
+      "subcategories": [
+        {
+          "slug": "accounting",
+          "keywords": [
+            "\\b(?:staff |senior |junior |tax |financial )?accountant\\b",
+            "\\baccounting (manager|specialist|associate|analyst|clerk|director)\\b",
+            "\\bbookkeeper\\b",
+            "\\bfinancial controller\\b"
+          ]
+        },
+        {
+          "slug": "treasury",
+          "keywords": [
+            "\\btreasury (analyst|manager|specialist|associate|director)\\b",
+            "\\btreasurer\\b"
+          ]
+        },
+        {
+          "slug": "financial_advisory",
+          "keywords": [
+            "\\b(?:financial|investment|wealth|treasury) advis[eo]r\\b",
+            "\\bwealth manager\\b",
+            "\\binvestment advis[eo]r representative\\b"
+          ]
+        },
+        {
+          "slug": "financial_analysis",
+          "keywords": [
+            "\\bfinancial analyst\\b",
+            "\\bfinance (analyst|manager|associate|specialist)\\b",
+            "\\bfp\\s*&\\s*a\\b",
+            "\\bfinancial planning and analysis\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "legal_compliance",
+      "keywords": [
+        "\\b(?:legal|general|corporate|in[- ]house) counsel\\b",
+        "\\b(?:corporate|staff|associate) attorney\\b",
+        "\\bparalegal\\b",
+        "\\blegal (associate|specialist|manager|assistant|advisor)\\b",
+        "\\bcompliance (officer|analyst|specialist|manager|associate|contractor|lead|director)\\b",
+        "\\b(?:aml|kyc|kyb|cdd) (analyst|specialist|officer|associate)\\b",
+        "\\b(?:credit|operational|financial|enterprise) risk (analyst|manager|specialist|officer)\\b",
+        "\\brisk (analyst|manager|officer)\\b"
+      ],
+      "subcategories": [
+        {
+          "slug": "legal",
+          "keywords": [
+            "\\b(?:legal|general|corporate|in[- ]house) counsel\\b",
+            "\\b(?:corporate|staff|associate) attorney\\b",
+            "\\bparalegal\\b",
+            "\\blegal (associate|specialist|manager|assistant|advisor)\\b"
+          ]
+        },
+        {
+          "slug": "compliance",
+          "keywords": [
+            "\\bcompliance (officer|analyst|specialist|manager|associate|contractor|lead|director)\\b",
+            "\\b(?:aml|kyc|kyb|cdd) (analyst|specialist|officer|associate)\\b"
+          ]
+        },
+        {
+          "slug": "risk_management",
+          "keywords": [
+            "\\b(?:credit|operational|financial|enterprise) risk (analyst|manager|specialist|officer)\\b",
+            "\\brisk (analyst|manager|officer)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "it",
+      "keywords": [
+        "\\bit (engineer|support(?: specialist| engineer| technician| analyst)?|technician|help desk)\\b",
+        "\\b(?:help[- ]desk|service desk|desktop support) (analyst|specialist|technician|engineer|agent)\\b",
+        "\\btechnical support (engineer|specialist|technician)\\b",
+        "\\bsystems? admin(?:istrator|istration)?\\b",
+        "\\bit systems (engineer|administrator)\\b",
+        "\\bnetwork (administrator|engineer|technician)\\b"
+      ],
+      "subcategories": [
+        {
+          "slug": "it_support",
+          "keywords": [
+            "\\bit (engineer|support(?: specialist| engineer| technician| analyst)?|technician|help desk)\\b",
+            "\\b(?:help[- ]desk|service desk|desktop support) (analyst|specialist|technician|engineer|agent)\\b",
+            "\\btechnical support (engineer|specialist|technician)\\b"
+          ]
+        },
+        {
+          "slug": "system_administration",
+          "keywords": [
+            "\\bsystems? admin(?:istrator|istration)?\\b",
+            "\\bit systems (engineer|administrator)\\b"
+          ]
+        },
+        {
+          "slug": "network_administration",
+          "keywords": [
+            "\\bnetwork (administrator|engineer|technician)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "operations",
+      "keywords": [
+        "\\bbusiness operations (associate|analyst|specialist|coordinator|lead)\\b",
+        "\\boperations (associate|analyst|specialist|coordinator)\\b",
+        "\\brevenue operations\\b",
+        "\\brevops\\b",
+        "\\bsales operations (associate|analyst|specialist|coordinator|manager)\\b"
+      ],
+      "subcategories": [
+        {
+          "slug": "revenue_operations",
+          "keywords": [
+            "\\brevenue operations\\b",
+            "\\brevops\\b",
+            "\\bsales operations (associate|analyst|specialist|coordinator|manager)\\b"
+          ]
+        },
+        {
+          "slug": "business_operations",
+          "keywords": [
+            "\\bbusiness operations (associate|analyst|specialist|coordinator|lead)\\b",
+            "\\boperations (associate|analyst|specialist|coordinator)\\b"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "software_engineering",
       "keywords": [
         "\\bsoftware (engineer|developer)s?\\b",
@@ -307,16 +604,26 @@
         "\\bapplication security\\b",
         "\\bappsec\\b",
         "\\bpenetration tester\\b",
-        "\\bpentester\\b"
+        "\\bpentester\\b",
+        "\\bdesign engineer\\b",
+        "\\bsoftware architect\\b"
       ],
       "subcategories": [
+        {
+          "slug": "fullstack",
+          "keywords": [
+            "full[- ]?stack"
+          ]
+        },
         {
           "slug": "backend",
           "keywords": [
             "back[- ]?end",
             "server[- ]?side",
             "api developer",
-            "api engineer"
+            "api engineer",
+            "\\bbackend systems\\b",
+            "\\b(build(?:ing)?|develop(?:ing)?) web apps and services\\b"
           ]
         },
         {
@@ -324,13 +631,9 @@
           "keywords": [
             "front[- ]?end",
             "ui developer",
-            "web developer"
-          ]
-        },
-        {
-          "slug": "fullstack",
-          "keywords": [
-            "full[- ]?stack"
+            "web developer",
+            "\\bdesign engineer\\b",
+            "\\b(ui|web) engineer\\b"
           ]
         },
         {
@@ -392,9 +695,27 @@
         "\\bgraphic design\\b",
         "\\buser experience (design|research|researcher)\\b",
         "\\buser interface design\\b",
-        "\\buser researcher\\b"
+        "\\buser researcher\\b",
+        "\\bweb design\\b",
+        "\\bwebsite design\\b",
+        "\\bdesign systems?\\s+(designer|lead|specialist)\\b"
       ],
       "subcategories": [
+        {
+          "slug": "design_systems",
+          "keywords": [
+            "\\bdesign systems?\\s+(designer|lead|specialist)\\b",
+            "\\bproduct designer\\s*[,–—:-]\\s*design systems?\\b",
+            "\\bdesigner\\s+(?:for|of)\\s+design systems?\\b"
+          ]
+        },
+        {
+          "slug": "web_design",
+          "keywords": [
+            "\\bweb (designer|design)\\b",
+            "\\bwebsite (designer|design)\\b"
+          ]
+        },
         {
           "slug": "ux_design",
           "keywords": [
@@ -448,3 +769,4 @@
     }
   ]
 }
+

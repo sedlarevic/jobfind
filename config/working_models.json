@@ -1,5 +1,5 @@
 {
-  "fallback": "hybrid",
+  "fallback": "unknown",
   "working_models": [
     {
       "slug": "hybrid",
@@ -12,7 +12,11 @@
       "keywords": [
         "\\bremote\\b",
         "\\bwork(?:ing)? remotely\\b",
-        "\\b100% work from home\\b"
+        "\\b100% work from home\\b",
+      	"\\bwork(?:ing)? from anywhere\\b",
+        "\\blocation[- ]independent\\b",
+        "\\bfully distributed\\b",
+        "^international[ \\t]*·"
       ]
     },
     {
