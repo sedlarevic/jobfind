@@ -25,7 +25,16 @@ func (jb *JobBuilder) Build(company model.Company, crawledJob model.CrawledJob) 
 
 	category := jb.resolver.CategoryResolver.Resolve(crawledJob.Title, crawledJob.Description)
 	subcategory := jb.resolver.CategoryResolver.ResolveSubcategory(category, crawledJob.Title, crawledJob.Description)
-	workingModel := jb.resolver.WorkingModelResolver.Resolve(crawledJob.Title, crawledJob.Description)
+
+	// NOTE: Resolving working model based on working model value from crawler
+	workingModel := ""
+	if crawledJob.WorkingModel != "" {
+		workingModel = jb.resolver.WorkingModelResolver.Resolve(crawledJob.WorkingModel, "")
+	}
+	if workingModel == "" || workingModel == "unknown" {
+		workingModel = jb.resolver.WorkingModelResolver.Resolve(crawledJob.Title, crawledJob.Description)
+	}
+
 	experience := jb.resolver.ExperienceResolver.Resolve(crawledJob.Title, crawledJob.Description)
 	source := jb.resolver.SourceResolver.Resolve(crawledJob.URL)
 
